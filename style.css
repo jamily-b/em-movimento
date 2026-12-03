@@ -1,0 +1,697 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f0e9;
+    color: #292525;
+}
+
+/* MENU */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 7%;
+    background: rgba(35, 27, 28, 0.94);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(233, 216, 208, 0.15);
+}
+
+.logo::before {
+    content: "EM MOVIMENTO";
+    color: #f5e9df;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    color: #f5e9df;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #d58b7e;
+}
+
+/* PÁGINA INICIAL */
+.hero {
+    min-height: 100vh;
+    background: url("fundo.png") center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 120px 10% 70px;
+    position: relative;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    animation: fadeUp 1s ease;
+}
+
+.hero h1 {
+    color: #fff8f1;
+    font-size: clamp(64px, 10vw, 112px);
+    line-height: 0.95;
+    letter-spacing: 5px;
+}
+
+.hero h2 {
+    color: #d58b7e;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    margin-top: 16px;
+}
+
+.hero p {
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+    border: 1px solid #d58b7e;
+    border-radius: 3px;
+    color: #fff8f1;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #873b43;
+    border-color: #873b43;
+    transform: translateY(-3px);
+}
+
+/* INTRODUÇÃO */
+.intro {
+    padding: 100px 18%;
+    background: #f5f0e9;
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 0.8s ease;
+}
+
+.intro.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.intro h2 {
+    color: #873b43;
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+}
+
+.intro p {
+    color: #514747;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ESTILOS DE DANÇA */
+.estilos {
+    padding: 125px 8% 80px;
+    min-height: 100vh;
+    background: #f5f0e9;
+}
+
+.estilos h1,
+.profissionais h1,
+.sobre h1,
+.pagina-danca h1 {
+    color: #642b35;
+    font-size: clamp(34px, 5vw, 50px);
+    text-align: center;
+    margin-bottom: 45px;
+    letter-spacing: 1px;
+}
+
+.grid-estilos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 26px;
+}
+.card-estilo {
+    background: #fffaf5;
+    border: 1px solid #e6d6cf;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 18px rgba(63, 37, 37, 0.06);
+}
+
+.card-estilo:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 26px rgba(63, 37, 37, 0.13);
+    border-color: #b66a60;
+}
+
+.card-estilo img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-estilo h2 {
+    text-align: center;
+    padding: 20px 10px 8px;
+    color: #642b35;
+    font-size: 22px;
+}
+
+.card-estilo a {
+    display: block;
+    margin: 10px auto 22px;
+    width: fit-content;
+    padding: 9px 22px;
+    border: 1px solid #873b43;
+    border-radius: 3px;
+    color: #873b43;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.card-estilo a:hover {
+    color: #fffaf5;
+    background: #873b43;
+}
+
+/* PÁGINAS DE CADA DANÇA */
+.pagina-danca {
+    padding: 130px 10% 85px;
+    min-height: 100vh;
+    background: #f5f0e9;
+}
+
+.pagina-danca h1 {
+    margin-bottom: 35px;
+}
+
+.banner-danca {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 42px;
+}
+
+.banner-danca img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    border-radius: 7px;
+    display: block;
+    box-shadow: 0 10px 25px rgba(48, 29, 29, 0.12);
+}
+
+.texto-danca {
+    max-width: 950px;
+    margin: auto;
+    color: #514747;
+}
+
+.texto-danca h2 {
+    color: #873b43;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    margin: 32px 0 12px;
+}
+
+.texto-danca p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* BOTÃO DE VOLTAR */
+.voltar {
+    display: inline-block;
+    margin-top: 100px;
+    margin-left: 8%;
+    color: #642b35;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.voltar:hover {
+    color: #b66a60;
+    transform: translateX(-5px);
+}
+
+.voltar-icon {
+    position: fixed;
+    top: 90px;
+    left: 28px;
+    font-size: 27px;
+    color: #642b35;
+    text-decoration: none;
+    z-index: 999;
+    background: #fffaf5;
+    border: 1px solid #e6d6cf;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.voltar-icon:hover {
+    color: white;
+    background: #873b43;
+    transform: translateX(-4px);
+}
+
+/* SOBRE */
+.sobre {
+    padding: 130px 10% 90px;
+    min-height: 100vh;
+    background: #f5f0e9;
+}
+
+.sobre-texto {
+    max-width: 950px;
+    margin: auto;
+    padding: 35px 42px;
+    background: #fffaf5;
+    border-left: 4px solid #a65b55;
+    border-radius: 5px;
+    box-shadow: 0 7px 24px rgba(63, 37, 37, 0.06);
+}
+
+.sobre-texto h2 {
+    color: #873b43;
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.sobre-texto p {
+    color: #514747;
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: justify;
+    margin-bottom: 22px;
+}
+
+/* PROFISSIONAIS */
+.profissionais {
+    padding: 130px 10% 90px;
+    min-height: 100vh;
+    background: #f5f0e9;
+}
+
+.card-profissional {
+    max-width: 1000px;
+    margin: 0 auto 22px;
+    background: #fffaf5;
+    border: 1px solid #e6d6cf;
+    border-left: 4px solid #a65b55;
+    border-radius: 5px;
+    padding: 27px 30px;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(63, 37, 37, 0.05);
+}
+
+.card-profissional:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(63, 37, 37, 0.1);
+}
+
+.card-profissional h2 {
+    color: #873b43;
+    margin-bottom: 13px;
+    font-size: 23px;
+}
+
+.card-profissional p {
+    color: #514747;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 8px;
+}
+
+.contato-titulo {
+    margin-top: 75px;
+}
+
+.link-site {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: 1px solid #873b43;
+    border-radius: 3px;
+    color: #873b43;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.link-site:hover {
+    color: #fffaf5;
+    background: #873b43;
+}
+
+/* REFERÊNCIAS */
+.referencias {
+    background: #292123;
+    border-top: 4px solid #873b43;
+    padding: 40px 8%;
+}
+
+.referencias details {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.referencias summary {
+    color: #e3aaa0;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.referencias summary:hover {
+    color: #fff4ed;
+}
+
+.referencias summary::-webkit-details-marker {
+    display: none;
+}
+
+.referencias summary::after {
+    content: "  +";
+    font-size: 20px;
+}
+
+.referencias details[open] summary::after {
+    content: "  −";
+}
+
+.lista-referencias {
+    margin-top: 20px;
+    padding-left: 22px;
+    border-left: 2px solid #a65b55;
+}
+
+.lista-referencias p {
+    color: #e4d9d5;
+    line-height: 1.8;
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+
+/* TELAS MENORES */
+
+/* TABLETS E NOTEBOOKS MENORES */
+@media (max-width: 1100px) {
+
+    .grid-estilos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .estilos {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .card-estilo img {
+        height: 210px;
+    }
+}
+
+/* TABLETS E CELULARES */
+@media (max-width: 700px) {
+
+    /* MENU */
+    .navbar {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    /* PÁGINA INICIAL */
+    .hero {
+        min-height: 85vh;
+        padding: 150px 8% 65px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .hero h2 {
+        letter-spacing: 2px;
+    }
+
+    .intro {
+        padding: 75px 8%;
+    }
+
+    .intro h2 {
+        font-size: 27px;
+    }
+
+    .intro p {
+        font-size: 16px;
+    }
+
+    /* ESTILOS */
+    .grid-estilos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .estilos {
+        padding: 145px 7% 65px;
+    }
+
+    .card-estilo img {
+        height: 190px;
+    }
+
+    .card-estilo h2 {
+        font-size: 19px;
+    }
+
+    /* OUTRAS PÁGINAS */
+    .profissionais,
+    .sobre {
+        padding: 145px 7% 65px;
+    }
+
+    .pagina-danca {
+        padding: 145px 7% 65px;
+    }
+
+    .banner-danca img {
+        height: 260px;
+    }
+
+    .texto-danca p,
+    .sobre-texto p {
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .sobre-texto {
+        padding: 25px 22px;
+    }
+
+    .card-profissional {
+        padding: 23px;
+    }
+
+    /* BOTÃO DE VOLTAR */
+    .voltar-icon {
+        top: 125px;
+        left: 12px;
+    }
+
+    /* REFERÊNCIAS */
+    .referencias {
+        padding: 35px 7%;
+    }
+
+    .lista-referencias {
+        padding-left: 15px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 450px) {
+
+    .grid-estilos {
+        grid-template-columns: 1fr;
+    }
+
+    .card-estilo img {
+        height: 220px;
+    }
+
+    .estilos h1,
+    .profissionais h1,
+    .sobre h1,
+    .pagina-danca h1 {
+        font-size: 32px;
+    }
+
+    .banner-danca img {
+        height: 210px;
+    }
+
+    .texto-danca h2 {
+        font-size: 19px;
+    }
+
+    .texto-danca p {
+        font-size: 15px;
+    }
+
+    .sobre-texto {
+        padding: 22px 18px;
+    }
+
+    .referencias summary {
+        font-size: 20px;
+    }
+}
+
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 85vh;
+        padding: 150px 8% 65px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .hero h2 {
+        letter-spacing: 2px;
+    }
+
+    .intro {
+        padding: 75px 8%;
+    }
+
+    .estilos,
+    .profissionais,
+    .sobre {
+        padding: 145px 7% 65px;
+    }
+
+    .pagina-danca {
+        padding: 145px 7% 65px;
+    }
+
+    .banner-danca img {
+        height: 260px;
+    }
+
+    .texto-danca p,
+    .sobre-texto p {
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .sobre-texto {
+        padding: 25px 22px;
+    }
+
+    .card-profissional {
+        padding: 23px;
+    }
+
+    .voltar-icon {
+        top: 125px;
+        left: 12px;
+    }
+
+    .grid-estilos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .grid-estilos {
+        grid-template-columns: 1fr;
+    }
+}
